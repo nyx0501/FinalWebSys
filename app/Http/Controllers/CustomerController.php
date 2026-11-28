@@ -2,21 +2,47 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\CustomerRequest;
+use App\Models\Customer;
+use Illuminate\Http\RedirectResponse;
 
 class CustomerController extends Controller
 {
     public function index()
     {
-        $customers = [
-            ['id' => 1, 'name' => 'Maria Santos', 'email' => 'maria.santos@gmail.com', 'phone' => '0917-123-4567', 'city' => 'Quezon City'],
-            ['id' => 2, 'name' => 'Juan Dela Cruz', 'email' => 'juan.delacruzgmail.com', 'phone' => '0918-234-5678', 'city' => 'Manila'],
-            ['id' => 3, 'name' => 'Ana Reyes', 'email' => 'ana.reyes@gmail.com', 'phone' => '0919-345-6789', 'city' => 'Makati'],
-            ['id' => 4, 'name' => 'Carlos Garcia', 'email' => 'carlos.garcoa@gmail.com', 'phone' => '0920-456-7890', 'city' => 'Pasig'],
-            ['id' => 5, 'name' => 'Liza Mendoza', 'email' => 'liza.mendoza@gmail.com', 'phone' => '0921-567-8901', 'city' => 'Taguig'],
-            ['id' => 6, 'name' => 'Paolo Villanueva', 'email' => 'paolo.villanueva@gmail.com', 'phone' => '0922-678-9012', 'city' => 'Mandaluyong'],
-        ];
+        return view('customers.index', [
+            'customers' => Customer::orderBy('full_name')->get(),
+        ]);
+    }
 
-        return view('customers', ['customers' => $customers]);
+    public function create()
+    {
+        return view('customers.create');
+    }
+
+    public function store(CustomerRequest $request): RedirectResponse
+    {
+        Customer::create($request->validated());
+
+        return redirect()->route('customers.index')->with('success', 'Customer added.');
+    }
+
+    public function edit(Customer $customer)
+    {
+        return view('customers.edit', compact('customer'));
+    }
+
+    public function update(CustomerRequest $request, Customer $customer): RedirectResponse
+    {
+        $customer->update($request->validated());
+
+        return redirect()->route('customers.index')->with('success', 'Customer updated.');
+    }
+
+    public function destroy(Customer $customer): RedirectResponse
+    {
+        $customer->delete();
+
+        return redirect()->route('customers.index')->with('success', 'Customer deleted.');
     }
 }
