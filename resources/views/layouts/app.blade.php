@@ -6,7 +6,7 @@
     <title>@yield('title') | Simple POS</title>
     <style>
         * { box-sizing: border-box; }
-        body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f4f6f8; color: #1f2933; }
+        body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f4f6f8; color: #1f2933; }
         a { color: #0b6b3a; }
 
         nav { background: #0b6b3a; padding: 0 24px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
@@ -20,10 +20,13 @@
         nav .who button { background: none; border: 1px solid #d7f0e0; color: #d7f0e0; border-radius: 4px; padding: 4px 10px; cursor: pointer; }
         nav .who button:hover { background: #09562e; color: #fff; }
 
-        main { max-width: 1040px; margin: 32px auto; padding: 0 24px; }
+        main { flex: 1; width: 100%; max-width: 1040px; margin: 32px auto; padding: 0 24px; }
+
+        main:has(.card.narrow) { display: flex; flex-direction: column; justify-content: center; }
+        main:has(.card.narrow) .flash { width: 100%; max-width: 560px; margin-left: auto; margin-right: auto; }
         h1 { margin-top: 0; }
         .card { background: #fff; padding: 24px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
-        .card.narrow { max-width: 560px; margin: 0 auto;}
+        .card.narrow { width: 100%; max-width: 560px; margin: 0 auto; }
         .page-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
         .page-head h1 { margin: 0; }
         .muted { color: #7b8794; font-weight: 400; }
