@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="No product image">
+  <rect width="120" height="120" rx="12" fill="#e8f3ec"/>
+  <path d="M36 46l24-12 24 12v28L60 86 36 74z" fill="none" stroke="#0b6b3a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M36 46l24 12 24-12M60 58v28" fill="none" stroke="#0b6b3a" stroke-width="4" stroke-linejoin="round"/>
+</svg>
