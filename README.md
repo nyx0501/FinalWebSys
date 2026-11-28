@@ -56,7 +56,8 @@ Open http://127.0.0.1:8000 and log in with a seeded account:
 
 | Username | Password |
 |----------|----------|
-| `tmsmith` | `password` |
+| `tsmith` | `password` |
+| `tsmith` | `imppassword123` |
 
 (`rfernandez`, `mtorres`, `inavarro` and `dramos` also use `password`. Change these before any real use.)
 
