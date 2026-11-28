@@ -23,7 +23,7 @@
         main { max-width: 1040px; margin: 32px auto; padding: 0 24px; }
         h1 { margin-top: 0; }
         .card { background: #fff; padding: 24px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
-        .card.narrow { max-width: 560px; }
+        .card.narrow { max-width: 560px; margin: 0 auto;}
         .page-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
         .page-head h1 { margin: 0; }
         .muted { color: #7b8794; font-weight: 400; }
