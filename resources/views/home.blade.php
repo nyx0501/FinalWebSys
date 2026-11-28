@@ -44,7 +44,6 @@
             <p>A point-of-sale system for managing products, customers and staff, and for recording sales
                with automatic stock tracking.</p>
             <p>Staff members must <a href="{{ route('login') }}">log in</a> to use the system.
-               You can also learn more on the <a href="{{ route('about') }}">About</a> page.</p>
         </div>
     @endauth
 @endsection

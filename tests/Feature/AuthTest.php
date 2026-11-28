@@ -4,7 +4,6 @@ use App\Models\User;
 
 test('public pages are open to guests', function () {
     $this->get('/')->assertOk();
-    $this->get('/about')->assertOk();
     $this->get('/login')->assertOk();
 });
 

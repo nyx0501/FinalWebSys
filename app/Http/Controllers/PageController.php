@@ -23,8 +23,4 @@ class PageController extends Controller
         return view('home', compact('stats'));
     }
 
-    public function about()
-    {
-        return view('about');
-    }
 }
